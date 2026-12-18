@@ -1,362 +1,104 @@
-/**
- * @author: Ashley Strong
- * @date:11/19/2026
- * @version: 1.1
- * 
- * Last date of update: 11/25/2026
- * 
-OPE Calculator v1.1 - Project Summary
-
-********************************* Overview ********************************
-
-OPE Calculator v1.1 is a JavaFX desktop application designed to calculate and track Overall Production Efficiency (OPE) 
-at the shift level within a manufacturing environment. The application combines production calculations, historical record 
-keeping, downtime tracking, and reporting features into a single user-friendly interface.
-
-Originally conceived as a simple OPE calculator, the application evolved into a shift performance tracking system capable of 
-collecting operational data for long-term analysis and continuous improvement initiatives.
-
-********************************* Purpose *********************************
-
-The application allows production personnel, supervisors, and team leaders to:
-
-Calculate shift-level OPE metrics
-Track Availability, Performance, and Quality
-Record downtime events and root causes
-Store historical shift data
-Export records for Excel analysis
-Review performance trends over time
-Maintain production records in a standardized format
+# OPECalculator
 
-***** Technology Stack *****
- * Language *
-Java
-* Framework *
-JavaFX
-* File Storage *
-CSV (Comma-Separated Values)
-* Platform *
-Windows Desktop
-* Development Concepts Implemented *
-Object-Oriented Programming
-Event-Driven Programming
-Exception Handling
-File Input/Output
-Data Validation
-UI Design and Layout
-Keyboard Accelerators
-Dynamic File Management
-Helper Method Refactoring
-************************************************ Core Features **********************************************
-***** Shift Information *****
+**A Java desktop application for calculating and tracking Overall Production Efficiency (OPE) in manufacturing operations.**
 
-* Users can document:
+Developed by Ashley Strong
 
-Shift Date
-Shift (1st, 2nd, or 3rd)
-Supervisor
-Department
+## Overview
 
-* Supported Departments:
+OPECalculator is a desktop application designed to assist production supervisors and team leaders with calculating, monitoring, and documenting Overall Production Efficiency (OPE) across manufacturing shifts.
 
-3100
-3500
-3600
-3700
-6100
-6500
-7100
-7500
-7600
-7700
-8810
-9400
-9450
-9600
-9700
+The application provides a straightforward interface for entering production information, calculating performance metrics, and maintaining shift records for historical reference.
 
-Department values are maintained using a centralized array for easy expansion.
+## Features
 
-***** Production Inputs *****
+- **OPE Calculations:** Calculates Availability, Performance, Quality, and Overall Production Efficiency.
+- **Production Tracking:** Records scheduled production time, planned breaks, downtime, target production, actual production, and rejected units.
+- **Shift Management:** Saves shift records with dates, shifts, supervisor names, and department information.
+- **Downtime Tracking:** Categorizes downtime reasons and allows additional notes.
+- **Historical Records:** Automatically stores shift history in an Excel workbook.
+- **Data Export:** Supports Excel and CSV exports for reporting and recordkeeping.
+- **Input Validation:** Helps prevent invalid entries and calculation errors.
+- **User-Friendly Interface:** Organized layout designed for practical use in manufacturing environments.
 
-Users enter:
+## Technologies Used
 
-Scheduled Production Time
-Planned Breaks
-Downtime
-Target Production
-Actual Production
-Rejected Units
-Automated Calculations
+- Java 21
+- JavaFX 21
+- Apache POI 5.4.1
+- Apache Maven
+- jpackage (Windows application packaging)
 
-The application calculates:
+## Project Structure
 
-* Availability *
+```text
+OPECalculator/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/ashleystrong/opecalculator/
+│       │       ├── OPECalculator.java
+│       │       └── HistoryStore.java
+│       └── resources/
+│           └── icons/
+├── pom.xml
+└── README.md
+```
 
-(Planned Production Time - Downtime) ÷ Planned Production Time
+## Running the Application
 
-* Performance *
+### Requirements
+- Java Development Kit (JDK) 21
+- Apache Maven
 
-Actual Production ÷ Target Production
+### Run from the command line
 
-* Quality *
+Clone the repository:
 
-Good Units ÷ Total Units Produced
+```bash
+git clone https://github.com/astrong1418/OPECalculator.git
+```
 
-* OPE *
+Navigate to the project directory:
 
-Availability × Performance × Quality
+```bash
+cd OPECalculator
+```
 
-***** Result Visualization *****
+Run the application using Maven:
 
-Results are displayed using a KPI dashboard.
+```bash
+mvn clean javafx:run
+```
 
-Color-coded OPE results provide immediate visual feedback:
+Maven will resolve the required dependencies.
 
-OPE	Color
-90%+	Green
-80%-89.99%	Orange
-Below 80%	Red
+## Shift History Storage
 
-************************************* Downtime Tracking ******************************************
+Shift records are stored locally in:
 
-Version 1.1 introduced downtime documentation features.
+```text
+Documents/OPE Calculator/
+```
 
-***** Downtime Reasons *****
+The application maintains an Excel history workbook named `OPE_History.xlsx` and supports exporting records to CSV format.
 
-Users can select from:
+## Version History
 
-Mechanical Failure
-Electrical Failure
-Material Shortage
-Tool Change
-Preventive Maintenance
-Quality Hold
-Operator Shortage
-Training
-Changeover
-Other
-Downtime Notes
+| Version | Updates |
+|---|---|
+| 1.0 | Initial OPE calculation tool |
+| 1.1 | Added shift records, supervisor and department tracking, history options, and user guide |
+| 1.2 | Migrated to Maven and Java 21, added application icon, modular project support, and improved performance calculations |
+| 1.3 | Redesigned the main application window with separate production, metrics, and shift-record sections; improved readability and spacing |
 
-A dedicated notes section allows users to record:
+## Project Purpose
 
-Specific failures
-Corrective actions
-Additional context
-Shift observations
+OPECalculator was developed to provide a practical tool for manufacturing production teams to calculate and document shift performance.
 
-Downtime controls automatically enable only when downtime exceeds zero.
+The project demonstrates desktop application development, Java programming, graphical user interface design, dependency management, data persistence, spreadsheet integration, and Windows application packaging.
 
-************************************************* Data Validation ***********************************************
+---
 
-The application performs extensive validation before calculations occur.
-
-Examples include:
-
-***** Numeric Validation *****
-
-Rejects:
-
-Negative values
-Production Validation
-
-Rejects:
-
-Target Production <= 0
-
-***** Time Validation *****
-
-Rejects:
-
-Planned Breaks >= Scheduled Time
-
-and
-
-Downtime > Planned Production Time
-
-***** Save Validation *****
-
-Prevents saving:
-
-Blank Supervisor Name
-Uncalculated Records
-Invalid OPE Results
-
-********************************************* Historical Record Keeping **********************************************
-
-***** Save Shift Record *****
-
-Appends completed records to:
-
-ope_history.csv
-
-Each save operation stores:
-
-Date
-Shift
-Supervisor
-Department
-Timestamp
-Production Inputs
-Downtime Information
-Availability
-Performance
-Quality
-OPE
-
-************************************************ Storage Location **********************************************
-
-Records are stored automatically within the user's Documents folder:
-
-Documents
-└─ OPE Calculator
-└─ ope_history.csv
-
-The storage location is determined dynamically using:
-
-System.getProperty("user.home")
-
-allowing the application to work correctly for any user.
-
-************************************************ History Management *********************************************
-***** Open History *****
-
-Opens:
-
-ope_history.csv
-
-using the system-default spreadsheet application (typically Microsoft Excel).
-
-***** Open History Folder *****
-
-Launches File Explorer and opens the application's data folder.
-
-***** Export History *****
-
-Allows users to create date-stamped exports such as:
-
-OPE_History_2026-11-24.csv
-
-using a FileChooser dialog.
-
-***** Clear History *****
-
-Deletes the historical data file after confirmation.
-
-************************************************* CSV Protection *************************************************
-
-Version 1.1 includes CSV escaping functionality to properly handle:
-
-Commas
-Quotation marks
-Free-form notes
-
-Example:
-
-Ran RTR-2 before lunch, RTR-3 after lunch due to "emergency phoe calls"
-
-is safely exported without corrupting column alignment in Excel.
-
-******************************************* User Experience Features *********************************************
-
-Keyboard Shortcuts
-
-Shortcut	    Action
-Enter	        Calculate
-Esc	          Clear Form
-Ctrl + S	    Save Shift
-Ctrl + H	    Open History
-Ctrl + D	    Open History Folder
-Ctrl + E	    Export History
-Ctrl + Q	    Exit
-
-*********************************************** Tool Tips *************************************************
-
-Interactive tooltips provide field-level guidance for all major input controls.
-
-***** User Guide *****
-
-Integrated application documentation explains:
-
-Feature usage
-Data storage
-Export functionality
-History management
-Keyboard shortcuts
-
-**************************************** Technical Improvements in Version 1.1 ***********************************
-
-Major architectural improvements include:
-
-***** Helper Method Refactoring *****
-
-Business functions extracted into dedicated methods:
-
-calculateOPE()
-saveShiftRecord()
-openHistory()
-openHistoryFolder()
-exportHistory()
-clearHistory()
-clearInputs()
-showAppInfo()
-showOPEInfo()
-showUserGuide()
-showError()
-
-Result:
-
-Cleaner code
-Easier maintenance
-Greater reusability
-Improved readability
-
-********************************************** Future Roadmap ***********************************************
-
-Potential enhancements for Version 1.2+ include:
-
-***** Reporting & Analytics *****
-Average OPE by Department
-Average OPE by Shift
-Average OPE by Supervisor
-Downtime Frequency Reports
-
-***** Trend Analysis *****
-JavaFX Charts
-Historical OPE Graphs
-Weekly and Monthly Summaries
-
-***** Data Management *****
-Native Excel (.xlsx) Support
-Import Existing History
-Archived Historical Data
-
-***** Deployment *****
-Windows EXE Packaging using jpackage
-Runtime Bundling
-Desktop Installer Distribution
-Project Status
-
-Version 1.1 Complete
-
-The application has evolved from a simple educational JavaFX project into a functional manufacturing performance tracking tool 
-capable of supporting real-world shift reporting, historical data analysis, and continuous improvement efforts. It demonstrates 
-practical application of Java, JavaFX, file management, business logic implementation, and desktop application development 
-principles.
-
-Version History
-*
-* v1.0
-* - OPE calculations
-* - CSV history
-* - Export functionality
-*
-* v1.1
-* - Shift tracking
-* - Department tracking
-* - Downtime reason tracking
-* - Open History Folder
-* - User Guide
-* - Keyboard shortcuts
-*
-*/
+**Developer:** Ashley Strong  
+**Repository:** https://github.com/astrong1418/OPECalculator

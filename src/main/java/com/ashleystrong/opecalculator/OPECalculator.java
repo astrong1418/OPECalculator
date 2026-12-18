@@ -6,7 +6,6 @@ package com.ashleystrong.opecalculator;
  * Version: 1.3
  *
  * Developed by: Ashley Strong
- * Location: Kokomo Transmission Plant
  *
  * Description:
  * The OPE Calculator is a JavaFX desktop application designed to assist
